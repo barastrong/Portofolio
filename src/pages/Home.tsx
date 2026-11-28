@@ -111,11 +111,11 @@ const Home: React.FC = () => {
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('gamasaw@gmail.com');
+      await navigator.clipboard.writeText('gamemasaw@gmail.com');
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = 'mailto:gamasaw@gmail.com';
+      window.location.href = 'mailto:gamemasaw@gmail.com';
     }
   };
 
@@ -406,7 +406,7 @@ const Home: React.FC = () => {
             </p>
 
             <div className="contact-actions">
-              <a href="mailto:gamasaw@gmail.com" className="btn btn-primary">
+              <a href="mailto:gamemasaw@gmail.com" className="btn btn-primary">
                 <FaEnvelope /> Kirim Email <FaArrowRight />
               </a>
               <a
@@ -428,7 +428,7 @@ const Home: React.FC = () => {
             </div>
 
             <div className="contact-email-row">
-              <code className="contact-email">gamasaw@gmail.com</code>
+              <code className="contact-email">gamemasaw@gmail.com</code>
               <button type="button" className="btn btn-secondary contact-copy" onClick={copyEmail}>
                 {copied ? 'Tersalin!' : 'Salin email'}
               </button>
