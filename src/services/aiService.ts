@@ -3,12 +3,9 @@ import  projects, {type ProjectData } from "../data/projectData";
 import  certificates, {type CertificateData } from "../data/certificateData";
 
 const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
-if (!apiKey) {
-  throw new Error("VITE_GEMINI_API_KEY is not defined in .env file");
-}
-
-const genAI = new GoogleGenerativeAI(apiKey);
-const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+const model = apiKey
+  ? new GoogleGenerativeAI(apiKey).getGenerativeModel({ model: "gemini-1.5-flash" })
+  : null;
 
 const generationConfig = {
     temperature: 0.8,
@@ -26,6 +23,9 @@ const safetySettings = [
 ];
 
 export const runChat = async (userInput: string, history: { role: string, parts: { text: string }[] }[]) => {
+  if (!model) {
+    return "Maaf, fitur chat AI belum dikonfigurasi. Hubungi Bintang lewat email ya.";
+  }
 
   const parseIndonesianDate = (dateStr: string): Date => {
     if (!dateStr) return new Date(0);
