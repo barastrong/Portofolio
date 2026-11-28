@@ -37,7 +37,7 @@
   --text-dark: #1C293C;
   --heading-color: #1C293C;
   --text-body: #24364B;
-  --text-light: #5A6B80;
+  --text-light: #52617A;
   --border-color: #1C293C;
   --border-light: #D9D5C7;
 
@@ -92,7 +92,7 @@
 
   --cert-course-text: var(--secondary);
   --cert-list-item-bg: var(--success-soft);
-  --cert-list-item-text: var(--success-strong);
+  --cert-list-item-text: #126B33;
 
   --title-color: var(--text-dark);
   --card-date-bg: var(--primary);

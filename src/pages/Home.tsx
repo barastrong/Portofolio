@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -107,6 +107,18 @@ const stats = [
 ];
 
 const Home: React.FC = () => {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('gamasaw@gmail.com');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = 'mailto:gamasaw@gmail.com';
+    }
+  };
+
   return (
     <motion.div
       className="landing-page"
@@ -145,8 +157,8 @@ const Home: React.FC = () => {
             </div>
 
             <div className="hero-stats">
-              {stats.map((stat) => (
-                <div className="hero-stat" key={stat.label}>
+              {stats.map((stat, index) => (
+                <div className={`hero-stat hero-stat-${index + 1}`} key={stat.label}>
                   <span className="stat-value">{stat.value}</span>
                   <span className="stat-label">{stat.label}</span>
                 </div>
@@ -155,7 +167,7 @@ const Home: React.FC = () => {
           </motion.div>
 
           <motion.div className="hero-visual" variants={sectionVariants}>
-            <Link to="/profile" className="portrait-card" aria-label="Lihat profil Bintang Bara Adyasta">
+            <Link to="/profile" className="portrait-card">
               <span className="portrait-tag">Foto profil</span>
               <span className="portrait-open">Open to work</span>
               <span className="portrait-sparkle" aria-hidden="true">✦</span>
@@ -413,6 +425,13 @@ const Home: React.FC = () => {
               >
                 <FaGithub /> GitHub
               </a>
+            </div>
+
+            <div className="contact-email-row">
+              <code className="contact-email">gamasaw@gmail.com</code>
+              <button type="button" className="btn btn-secondary contact-copy" onClick={copyEmail}>
+                {copied ? 'Tersalin!' : 'Salin email'}
+              </button>
             </div>
           </div>
         </div>

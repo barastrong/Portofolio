@@ -114,7 +114,7 @@
 
 .list-item {
   background: var(--success-soft);
-  color: var(--success-strong);
+  color: #126B33;
   padding: 0.25rem 0.6rem;
   border-radius: var(--radius-sm);
   font-size: var(--text-13);
@@ -143,7 +143,7 @@
   }
   .list-item:hover {
     background: var(--success-soft);
-    color: var(--success-strong);
+    color: #126B33;
     transform: none;
     box-shadow: none;
     border-color: var(--success-strong);

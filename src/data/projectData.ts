@@ -47,7 +47,7 @@ export interface ProjectData {
 const projectsData: ProjectData[] = [
    {
      title: 'Website NusaQuest',
-     shortDesc: 'Platform eksplorasi budaya Indonesia generasi terbaru dengan AI-powered recommendations, real-time leaderboard, dan sistem achievement berbasis blockchain.',
+     shortDesc: 'Platform eksplorasi budaya Indonesia dengan peta interaktif 34 provinsi, mini games, dan leaderboard real-time — live di nusaquest.web.id.',
      longDesc: 'NusaQuest adalah evolusi generasi ketiga dari platform eksplorasi budaya Indonesia yang mengintegrasikan teknologi terkini untuk pengalaman immersive. Platform ini memanfaatkan Supabase untuk real-time data synchronization, AI API untuk personalisasi konten rekomendasi budaya berdasarkan preferensi pengguna, dan REST API infrastructure yang robust. Fitur unggulan meliputi interactive SVG map dengan 34 provinsi detail, achievement tracking system, global leaderboard real-time, dan gamified mini-games (Quiz Budaya & Puzzle Nusantara) yang memberikan reward token. Backend dibangun dengan Node.js dan Express JS, frontend menggunakan React 19 dengan Vite untuk performance optimal. Sistem unlock berbasis progress memberikan sense of progression yang mendalam. Dengan dark/light mode toggle, responsive design untuk semua device, smooth scroll animations, dan CSS custom properties untuk theming yang fleksibel, NusaQuest menawarkan pengalaman eksplorasi budaya yang engaging, scalable, dan futuristik.',
     image: NusaExplore,
     documentation: [
